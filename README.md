@@ -4,6 +4,8 @@ A multi-page recreation of the Oracle Red Bull Racing website, covering the team
 
 This is a practice project and is not affiliated with Oracle Red Bull Racing. Brand names, logos, and photos belong to their owners.
 
+**Live site:** [company-website-rbr.vercel.app](https://company-website-rbr.vercel.app/)
+
 ![Home page](public/imgAssets/readme-preview.png)
 
 ## Tech Stack
