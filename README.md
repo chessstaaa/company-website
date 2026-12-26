@@ -1,36 +1,77 @@
-This is a [Next.js](https://nextjs.org) project bootstrapped with [`create-next-app`](https://nextjs.org/docs/app/api-reference/cli/create-next-app).
+# Oracle Red Bull Racing — Website Concept
+
+A multi-page recreation of the Oracle Red Bull Racing website, covering the team, its cars, and a merchandise shop with account sign-in and product reviews.
+
+This is a practice project and is not affiliated with Oracle Red Bull Racing. Brand names, logos, and photos belong to their owners.
+
+![Home page](public/imgAssets/readme-preview.png)
+
+## Tech Stack
+
+- [Next.js](https://nextjs.org) 16 (App Router)
+- [React](https://react.dev) 19 with the React Compiler
+- [TypeScript](https://www.typescriptlang.org)
+- [Tailwind CSS](https://tailwindcss.com) 4 and [shadcn/ui](https://ui.shadcn.com)
+- [Auth.js](https://authjs.dev) (NextAuth v5) for sessions
+- [Backendless](https://backendless.com) for user accounts and reviews
+- [React Hook Form](https://react-hook-form.com) with [Zod](https://zod.dev) validation
+- [Zustand](https://zustand.docs.pmnd.rs), [Axios](https://axios-http.com), and [react-hot-toast](https://react-hot-toast.com)
+- [Poppins](https://fonts.google.com/specimen/Poppins) via `next/font`
+
+## Features
+
+- Home page with video highlight cards (visual only, no video playback), driver standings, a Grand Prix banner, shop preview, and sponsors.
+- Team page with drivers and team culture, plus paginated department pages (engineering, logistics, marketing, powertrains, production) filled with sample data from [randomuser.me](https://randomuser.me).
+- Cars page showcasing the RB16 to RB21.
+- Shop with product and new-arrival carousels.
+- Product page for the Brazilian GP cap, where reviews can be read and written.
+- Sign up and sign in with email and password.
+- Responsive layout for phones and desktops.
 
 ## Getting Started
 
-First, run the development server:
+Requires Node.js 20.9 or later.
+
+Create a `.env.local` file in the project root. Auth.js needs a secret to sign session tokens; you can generate one with `npx auth secret`.
 
 ```bash
-npm run dev
-# or
-yarn dev
-# or
-pnpm dev
-# or
-bun dev
+AUTH_SECRET=your-random-secret
 ```
 
-Open [http://localhost:3000](http://localhost:3000) with your browser to see the result.
+Then install and run:
 
-You can start editing the page by modifying `app/page.tsx`. The page auto-updates as you edit the file.
+```bash
+npm install
+npm run dev
+```
 
-This project uses [`next/font`](https://nextjs.org/docs/app/building-your-application/optimizing/fonts) to automatically optimize and load [Geist](https://vercel.com/font), a new font family for Vercel.
+Open [http://localhost:3000](http://localhost:3000).
 
-## Learn More
+To check a production build:
 
-To learn more about Next.js, take a look at the following resources:
+```bash
+npm run build
+npm run start
+```
 
-- [Next.js Documentation](https://nextjs.org/docs) - learn about Next.js features and API.
-- [Learn Next.js](https://nextjs.org/learn) - an interactive Next.js tutorial.
+When running the production build outside Vercel, also set `AUTH_TRUST_HOST=true`.
 
-You can check out [the Next.js GitHub repository](https://github.com/vercel/next.js) - your feedback and contributions are welcome!
+## Project Structure
 
-## Deploy on Vercel
+```
+src/
+  app/          Pages and their page-specific components
+  components/   Shared components (Navbar, Footer, ...) and ui/ primitives
+  stores/       Zustand store
+  types/        TypeScript types
+  lib/, utils/  Class name helper and font setup
+public/
+  imgAssets/    Photos, logos, and the README preview image
+```
 
-The easiest way to deploy your Next.js app is to use the [Vercel Platform](https://vercel.com/new?utm_medium=default-template&filter=next.js&utm_source=create-next-app&utm_campaign=create-next-app-readme) from the creators of Next.js.
+Page content such as products, standings, and car data is written directly in the components.
 
-Check out our [Next.js deployment documentation](https://nextjs.org/docs/app/building-your-application/deploying) for more details.
+## Contact
+
+- LinkedIn: [linkedin.com/in/chessstaa](https://www.linkedin.com/in/chessstaa/)
+- GitHub: [@chessstaaa](https://github.com/chessstaaa)
